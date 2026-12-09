@@ -2,8 +2,10 @@
 
 Create NO-OP database locally
 
-## Script setup for Ubuntu distributions:
-A setup script is provided `nop-setup.sh` to install all dependencies, start a docker container, and run the liquibase changesets.
+## Script setup for Mac & Ubuntu distributions:
+Two setup scripts are provided: `wsl-nop-setup.sh` and `mac-nop-setup.sh`
+
+These scripts install all dependencies, start a docker container, and run the liquibase changesets.
 
 
 ## Manual setup:
@@ -123,3 +125,12 @@ Tables :
 * `permitted_dangerous_goods`
 * `productListUnNo`
 * `adr_productListUnNo`
+
+### 3. Applying updates
+
+After the initial deployment of the local database, you can apply new liquibase changes by running `make deploy`, you will need to set up a .env file for the Makefile to read from with the following properties:
+- `MYSQL_HOSTNAME` - `localhost` for local instances
+- `MYSQL_PORT` - `3306` by default
+- `MYSQL_USER`
+- `MYSQL_ROOT_PASSWORD`
+- `MYSQL_CONNECTOR_JAR` - the path to your `mysql-connector-j` jar file
